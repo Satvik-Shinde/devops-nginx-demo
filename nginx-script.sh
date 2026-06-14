@@ -5,3 +5,5 @@
 echo "nginx is installed"
 
 echo "done"
+
+echo "boom"
