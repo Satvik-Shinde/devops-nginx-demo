@@ -1,0 +1,37 @@
+name: Nginx CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  nginx-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: List project files
+        run: |
+          echo "Project files:"
+          ls -la
+
+      - name: Check index.html
+        run: |
+          test -f index.html
+          grep -q "<html" index.html
+          echo "index.html check passed"
+
+      - name: Check Nginx script
+        run: |
+          test -f nginx-script.sh
+          bash -n nginx-script.sh
+          echo "nginx-script.sh syntax check passed"
+
+      - name: Build successful
+        run: echo "Nginx CI completed successfully"
